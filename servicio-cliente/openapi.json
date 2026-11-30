@@ -1,0 +1,277 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Servicio Cliente",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/clientes": {
+      "get": {
+        "summary": "Listar clientes",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "codigo": {
+                        "type": "integer"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 80
+                      },
+                      "direccion": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 150
+                      },
+                      "telefono": {
+                        "type": "string",
+                        "pattern": "^[0-9]{10}$"
+                      }
+                    },
+                    "required": [
+                      "codigo",
+                      "nombre"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Registrar cliente",
+        "responses": {
+          "201": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "integer"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "direccion": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 150
+                    },
+                    "telefono": {
+                      "type": "string",
+                      "pattern": "^[0-9]{10}$"
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "nombre"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "direccion": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 150
+                  },
+                  "telefono": {
+                    "type": "string",
+                    "pattern": "^[0-9]{10}$"
+                  }
+                },
+                "required": [
+                  "nombre"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clientes/{id}": {
+      "get": {
+        "summary": "Consultar cliente",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "integer"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "direccion": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 150
+                    },
+                    "telefono": {
+                      "type": "string",
+                      "pattern": "^[0-9]{10}$"
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "nombre"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Actualizar cliente",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "integer"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 80
+                    },
+                    "direccion": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 150
+                    },
+                    "telefono": {
+                      "type": "string",
+                      "pattern": "^[0-9]{10}$"
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "nombre"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "direccion": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 150
+                  },
+                  "telefono": {
+                    "type": "string",
+                    "pattern": "^[0-9]{10}$"
+                  }
+                },
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar cliente",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensaje": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "mensaje"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

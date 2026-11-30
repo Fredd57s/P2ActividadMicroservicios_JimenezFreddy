@@ -1,0 +1,837 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Servicio Factura",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api": {
+      "get": {
+        "summary": "Saludo",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facturas": {
+      "get": {
+        "summary": "Listar facturas",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "codigo": {
+                        "type": "string"
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "cod_cliente": {
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "descuento": {
+                        "type": "number"
+                      },
+                      "iva": {
+                        "type": "number"
+                      },
+                      "total_a_pagar": {
+                        "type": "number"
+                      },
+                      "detalles_factura": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "codigo": {
+                              "type": "integer"
+                            },
+                            "cod_producto": {
+                              "type": "integer"
+                            },
+                            "cantidad": {
+                              "type": "integer"
+                            },
+                            "subtotal": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "codigo",
+                            "cod_producto",
+                            "cantidad",
+                            "subtotal"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "codigo",
+                      "fecha",
+                      "cod_cliente",
+                      "total",
+                      "descuento",
+                      "iva",
+                      "total_a_pagar",
+                      "detalles_factura"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Registrar factura",
+        "responses": {
+          "201": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "codigo": {
+                    "type": "string"
+                  },
+                  "fecha": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cod_cliente": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "descuento": {
+                    "type": "number"
+                  },
+                  "iva": {
+                    "type": "number"
+                  },
+                  "total_a_pagar": {
+                    "type": "number"
+                  },
+                  "detalles_factura": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "codigo": {
+                          "type": "integer"
+                        },
+                        "cod_producto": {
+                          "type": "integer"
+                        },
+                        "cantidad": {
+                          "type": "integer"
+                        },
+                        "subtotal": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "codigo",
+                        "cod_producto",
+                        "cantidad",
+                        "subtotal"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "codigo",
+                  "fecha",
+                  "cod_cliente",
+                  "total",
+                  "descuento",
+                  "iva",
+                  "total_a_pagar",
+                  "detalles_factura"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facturas/{codigo}": {
+      "get": {
+        "summary": "Consultar factura",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Actualizar factura",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "codigo": {
+                    "type": "string"
+                  },
+                  "fecha": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "cod_cliente": {
+                    "type": "integer"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "descuento": {
+                    "type": "number"
+                  },
+                  "iva": {
+                    "type": "number"
+                  },
+                  "total_a_pagar": {
+                    "type": "number"
+                  },
+                  "detalles_factura": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "codigo": {
+                          "type": "integer"
+                        },
+                        "cod_producto": {
+                          "type": "integer"
+                        },
+                        "cantidad": {
+                          "type": "integer"
+                        },
+                        "subtotal": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "codigo",
+                        "cod_producto",
+                        "cantidad",
+                        "subtotal"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar factura",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mensaje": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "mensaje"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/facturas/{codigo}/detalles": {
+      "post": {
+        "summary": "Agregar detalle y consultar el precio del producto",
+        "responses": {
+          "201": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "codigo": {
+                    "type": "integer"
+                  },
+                  "cod_producto": {
+                    "type": "integer"
+                  },
+                  "cantidad": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "codigo",
+                  "cod_producto",
+                  "cantidad"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facturas/{codigo}/detalle/{codigoDetalle}": {
+      "patch": {
+        "summary": "Actualizar cantidad",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigoDetalle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cantidad": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "cantidad"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facturas/{codigo}/detalles/{detalleId}": {
+      "delete": {
+        "summary": "Eliminar detalle",
+        "responses": {
+          "200": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "cod_cliente": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "descuento": {
+                      "type": "number"
+                    },
+                    "iva": {
+                      "type": "number"
+                    },
+                    "total_a_pagar": {
+                      "type": "number"
+                    },
+                    "detalles_factura": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "cod_producto": {
+                            "type": "integer"
+                          },
+                          "cantidad": {
+                            "type": "integer"
+                          },
+                          "subtotal": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "codigo",
+                          "cod_producto",
+                          "cantidad",
+                          "subtotal"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "codigo",
+                    "fecha",
+                    "cod_cliente",
+                    "total",
+                    "descuento",
+                    "iva",
+                    "total_a_pagar",
+                    "detalles_factura"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codigo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "detalleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
