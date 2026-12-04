@@ -1,4 +1,4 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
 import { obtenerClienteId, obtenerClientes, crearCliente, actualizarCliente, eliminarCliente } from "../controllers/cliente.controler";
 import type { DatosCliente } from "../controllers/cliente.controler";
 
@@ -60,10 +60,38 @@ function validarCliente(body: unknown): ValidacionCliente {
     return { datos };
 }
 
-export const clienteRouter = async (app: FastifyInstance) => {
-    app.get("/clientes", obtenerClientes);
+const tags = ["Clientes"];
+const camposCliente = {
+    nombre: { type: "string", examples: ["Ana Pérez"] },
+    direccion: { type: "string", examples: ["Av. Principal 123"] },
+    telefono: { type: "string", pattern: "^[0-9]{10}$", examples: ["0991234567"] }
+};
+const clienteSchema = {
+    type: "object",
+    properties: {
+        codigo: { type: "integer" },
+        nombre: camposCliente.nombre,
+        direccion: { type: "string", nullable: true },
+        telefono: { type: "string", nullable: true }
+    }
+};
+const mensajeSchema = { type: "object", properties: { mensaje: { type: "string" } } };
+const erroresId = { 400: { description: "Código o datos inválidos" }, 404: mensajeSchema };
+const params = {
+    type: "object",
+    required: ["id"],
+    properties: { id: { type: "string", description: "Código numérico del cliente", examples: ["1"] } }
+};
+const datosCliente = { type: "object", properties: camposCliente };
 
-    app.get<{ Params: ParamsCliente }>("/clientes/:id", async (req, res) => {
+export const clienteRouter = async (app: FastifyInstance) => {
+    app.get("/clientes", {
+        schema: { tags, summary: "Listar clientes", response: { 200: { type: "array", items: clienteSchema } } }
+    }, obtenerClientes);
+
+    app.get<{ Params: ParamsCliente }>("/clientes/:id", {
+        schema: { tags, summary: "Consultar cliente", params, response: { 200: clienteSchema, ...erroresId } }
+    }, async (req, res) => {
         const id = leerId(req.params.id);
         if (id === null) {
             return res.code(400).send({ mensaje: "El ID debe ser un entero positivo válido" });
@@ -77,7 +105,14 @@ export const clienteRouter = async (app: FastifyInstance) => {
         return cliente;
     });
 
-    app.post("/clientes", async (req, res) => {
+    app.post("/clientes", {
+        attachValidation: true,
+        schema: {
+            tags, summary: "Registrar cliente", description: "El código se asigna automáticamente.",
+            body: { ...datosCliente, required: ["nombre"] },
+            response: { 201: clienteSchema, 400: { description: "Datos inválidos" } }
+        }
+    }, async (req, res) => {
         const resultado = validarCliente(req.body);
         if ("mensaje" in resultado) {
             return res.code(400).send(resultado);
@@ -92,7 +127,7 @@ export const clienteRouter = async (app: FastifyInstance) => {
         return res.code(201).send(cliente);
     });
 
-    app.put<{ Params: ParamsCliente }>("/clientes/:id", async (req, res) => {
+    const actualizar = async (req: FastifyRequest<{ Params: ParamsCliente }>, res: FastifyReply) => {
         const id = leerId(req.params.id);
         if (id === null) {
             return res.code(400).send({ mensaje: "El ID debe ser un entero positivo válido" });
@@ -112,9 +147,22 @@ export const clienteRouter = async (app: FastifyInstance) => {
         }
 
         return cliente;
+    };
+    app.route<{ Params: ParamsCliente }>({
+        method: ["PATCH", "PUT"],
+        url: "/clientes/:id",
+        attachValidation: true,
+        schema: {
+            tags, summary: "Actualizar cliente", description: "Envía uno o más campos del cliente.",
+            params, body: { ...datosCliente, minProperties: 1 },
+            response: { 200: clienteSchema, ...erroresId }
+        },
+        handler: actualizar
     });
 
-    app.delete<{ Params: ParamsCliente }>("/clientes/:id", async (req, res) => {
+    app.delete<{ Params: ParamsCliente }>("/clientes/:id", {
+        schema: { tags, summary: "Eliminar cliente", params, response: { 200: mensajeSchema, ...erroresId } }
+    }, async (req, res) => {
         const id = leerId(req.params.id);
         if (id === null) {
             return res.code(400).send({ mensaje: "El ID debe ser un entero positivo válido" });

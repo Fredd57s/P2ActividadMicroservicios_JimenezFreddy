@@ -5,6 +5,7 @@ services:
       POSTGRES_DB: cliente
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en el .env de la raiz}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
     volumes: [postgres_data:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d cliente"]
@@ -19,6 +20,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+
   servicio-cliente:
     build: ./servicio-cliente
     ports: ["127.0.0.1:3001:3001"]
@@ -29,14 +32,19 @@ services:
       DB_NAME: cliente
       DB_USERNAME: postgres
       DB_PASSWORD: ${POSTGRES_PASSWORD}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
     depends_on:
       postgres: {condition: service_healthy}
+
   servicio-producto:
     build: ./servicio-producto
     ports: ["127.0.0.1:3002:3002"]
     environment:
       DATABASE_URL: sqlite:////app/data/producto.db
+      ENVIRONMENT: ${ENVIRONMENT:-development}
     volumes: ["./servicio-producto/data:/app/data"]
+
+
   servicio-factura:
     build: ./servicio-factura
     ports: ["127.0.0.1:3003:3003"]
@@ -45,6 +53,7 @@ services:
       DATABASE_URL: mongodb://mongodb:27017/factura
       URL: http://servicio-producto:3002/api/productos
       URL_CLIENTES: http://servicio-cliente:3001/api/clientes
+      ENVIRONMENT: ${ENVIRONMENT:-development}
     depends_on:
       mongodb: {condition: service_healthy}
   api-gateway:

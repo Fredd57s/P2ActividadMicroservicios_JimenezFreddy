@@ -11,6 +11,6 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-COPY package.json openapi.json ./
+COPY package.json ./
 EXPOSE 3003
 CMD ["node","dist/main.js"]
